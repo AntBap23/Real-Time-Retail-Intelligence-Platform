@@ -1,157 +1,56 @@
-# 🛍️ Real-Time Retail Intelligence Platform
+# AdventureWorks Retail Intelligence Platform
 
-A full-stack analytics platform that simulates real-time retail decision-making. This project integrates modern data stack tools—**Python, PostgreSQL, Airflow, Docker, and Tableau**—to deliver an end-to-end solution for ingesting, transforming, modeling, and visualizing retail data across SKUs and regions.
+A retail analytics portfolio project combining PostgreSQL warehouse work, customer modeling, and a Streamlit interface. The application brings customer value, churn, product recommendations, and Tableau reporting into one exploration workspace.
 
----
+## Business purpose
 
-## 📦 Project Overview
+Retail teams need to understand which customers and products drive sales, how purchasing behavior changes, and where to focus further analysis. This project connects warehouse preparation with customer-level analytical views.
 
-This platform enables:
-- Automated data ingestion and transformation using Python
-- Enterprise data warehouse with dimensional modeling (PostgreSQL)
-- Forecasting and performance modeling using custom ML pipelines
-- Dashboarding and KPI reporting using Tableau or embedded BI tools
-- Containerized deployment with Docker and PostgreSQL
+## Included capabilities
 
----
+- AdventureWorks-oriented data cleaning and warehouse schema scripts.
+- Customer lifetime value feature and model code.
+- Churn classification based on purchasing history.
+- Product recommendation logic.
+- A Streamlit interface with customer analytics and Tableau views.
 
-## 🧱 Directory Structure
+## Explore the implementation
 
-```
+| Area | Entry point |
+| --- | --- |
+| Application | [app/app.py](app/app.py) |
+| Warehouse preparation | [scripts/](scripts/) |
+| Customer value | [ml_models/predict_clv.py](ml_models/predict_clv.py) |
+| Churn | [ml_models/classify_churn.py](ml_models/classify_churn.py) |
+| Recommendations | [ml_models/recommendation_system.py](ml_models/recommendation_system.py) |
+| Tableau query | [tableau_sales_query.sql](tableau_sales_query.sql) |
 
-real-time-retail-intelligence-platform/
-│
-├── app/                      # Streamlit dashboard interface
-├── airflow/                  # Airflow DAGs for orchestrating ETL
-├── dashboards/              # Tableau, Power BI, and Streamlit dashboards
-├── data/                    # Raw and cleaned datasets
-├── data\_processing/         # Setup guides and documentation
-├── ml\_models/               # Forecasting and ML models
-├── scripts/                 # Data processing Python scripts
-│
-├── requirements.txt         # Python dependencies
-└── README.md                # You're here!
-
-````
-
----
-
-## 🔧 Tech Stack
-
-| Layer         | Tools                                     |
-|---------------|--------------------------------------------|
-| Orchestration | Apache Airflow, Docker Compose             |
-| Storage       | PostgreSQL, MongoDB Atlas                 |
-| Transformation| SQL Scripts, Python                        |
-| Ingestion     | Python (CSV/API ingestion)                |
-| Modeling      | scikit-learn, pandas, custom ML in Python  |
-| BI            | Tableau / Power BI / Streamlit            |
-| Deployment    | Docker, GitHub Actions (CI/CD)             |
-
----
-
-## 🚀 Quickstart
-
-### 1. Clone the repo
+## Local setup
 
 ```bash
 git clone https://github.com/AntBap23/Real-Time-Retail-Intelligence-Platform.git
 cd Real-Time-Retail-Intelligence-Platform
-````
-
-### 2. Set up PostgreSQL
-
-Install PostgreSQL (local or Docker):
-```bash
-# Docker option (recommended)
-docker run --name postgres-retail -e POSTGRES_PASSWORD=yourpassword -e POSTGRES_DB=bapbap23 -p 5432:5432 -d postgres
-
-# Or install locally from https://www.postgresql.org/download/
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Configure environment variables (see `SETUP_CHECKLIST.md`)
-
-### 3. Launch with Docker (Optional)
+Configure a private local `.env` with `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD`. Use a dedicated development database and review the warehouse scripts before running them.
 
 ```bash
-docker-compose up --build
+streamlit run app/app.py
 ```
 
-> This will spin up PostgreSQL, Airflow, and the ETL pipeline containerized.
+The app uses both database queries and local CSV/modeling paths. Review the selected feature's required files and schema; a fresh checkout is not a complete preconfigured database.
 
----
+## Current scope and interpretation
 
-## ⚙️ Components
+The repository name reflects the original platform direction. The committed workflow is a batch/local-data analytics project; it does not include a working real-time streaming service, Airflow deployment, or Docker Compose stack.
 
-### 🛠 ETL Pipeline (`scripts/`)
+Warehouse helper documentation references some scripts that are not present, so the setup wrapper needs reconciliation with the committed files. Historical churn calculations also require an appropriate observation date: using today's date against old transactions can label nearly everyone inactive.
 
-* Complete warehouse setup: `python scripts/setup_warehouse.py`
-* Loads cleaned data from `data/cleaned/` folder
-* Normalizes and standardizes data
-* Creates dimensional warehouse with star schema
-* Populates pre-aggregated marts for fast analytics
-* See `scripts/README.md` for details
+Model outputs are exploratory analytical signals. The repository does not establish validated future customer value, deployed retention impact, or a measured revenue gain.
 
-### 📈 Machine Learning (`ml_models/`)
+## Skills demonstrated
 
-* Forecasting models (e.g., linear regression, seasonal decomposition)
-* Evaluated with MAE/RMSE
-* Supports regional/SKU-level predictions
-
-### 📊 Dashboards (`dashboards/`)
-
-* Tableau and Power BI dashboards visualizing:
-
-  * Sales trends
-  * Forecast vs. actual
-  * Inventory KPIs
-  * Regional performance
-* Streamlit web app for interactive data exploration
-
----
-
-## 📊 KPIs Tracked
-
-| Metric               | Description                               |
-| -------------------- | ----------------------------------------- |
-| Sales Revenue        | Aggregated by product, region, and period |
-| Forecast Accuracy    | MAE, RMSE of sales predictions            |
-| Inventory Turnover   | Efficiency of stock movement              |
-| Regional Performance | Zone-level metrics for growth tracking    |
-
----
-
-## 📌 Use Cases
-
-* Simulate operational decisions in retail supply chains
-* Forecast demand and optimize inventory strategies
-* Identify high-performing SKUs or underperforming regions
-* Enable end-to-end testing of modern data stack infrastructure
-
----
-
-## 🔮 Future Improvements
-
-* Real-time API data ingestion
-* Advanced ML models using MLflow
-* CI/CD pipeline with data quality checks
-* Time series forecasting using Prophet or XGBoost
-* Real-time streaming with Apache Kafka
-* Advanced analytics and reporting
-
----
-
-## 🛡 License
-
-This project is intended for academic, research, and portfolio use only.
-
----
-
-## 👤 Author
-
-**Anthony Baptiste**
-[LinkedIn](https://www.linkedin.com/in/anthony-baptiste00)
-[Portfolio](https://antbap23.github.io/portfolio)
-
-
-
+SQL warehousing, Python data preparation, customer analytics, recommendation systems, dashboard integration, and translating modeling outputs into a usable application.
